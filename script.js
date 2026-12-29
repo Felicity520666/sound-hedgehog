@@ -166,3 +166,7 @@ function stopMic() {
 
 micBtn.addEventListener("click", startMic);
 stopBtn.addEventListener("click", stopMic);
+
+function drawTinyHeart(x, y) {
+    ctx.fillStyle = "#3ff758f";
+}
