@@ -101,12 +101,15 @@ function updateReaction() {
         statusText.textContent = "Whoa! Loud noise! Quills up!";
         drawHedgehog(hedgehogLoud, -8);
         drawLoudBurst();
+        drawTinyHeart(55, 115);
     }
 
     loopId = requestAnimationFrame(updateReaction);
 }
 
 async function startMic() {
+    if (micBtn.disabled) return;
+    micBtn.disabled = true;
     try {
         micStream = await navigator.mediaDevices.getUserMedia({ audio: true});
         const AudioCtx = window.AudioContext || window.webkitAudioContext;
@@ -121,24 +124,14 @@ async function startMic() {
         source.connect(analyser);
 
         dataArray = new Uint8Array(analyser.frequencyBinCount);
-        micBtn.disabled = true;
         stopBtn.disabled = false;
         statusText.textContent = "Mic is live! Try speaking or clapping.";
         if (loopId) {
             cancelAnimationFrame(loopId);
         }
         updateReaction();
-    } catch (err) {
-        if (micStream) {
-            micStream.getTracks().forEach((track) => track.stop());
-            micStream = null;
-        }
-        if (audioContext) {
-            audioContext.close();
-            audioContext = null;
-        }
-        analyser = null;
-        dataArray = null;
+    } catch {
+        stopMic();
         statusText.textContent = "Mic permission denied or unavailable.";
     }
 }
