@@ -100,6 +100,7 @@ function updateReaction() {
         meterText.textContent = `Volume: ${vol} | Mode: Surprised!`;
         statusText.textContent = "Whoa! Loud noise! Quills up!";
         drawHedgehog(hedgehogLoud, -8);
+        drawLoudBurst();
     }
 
     loopId = requestAnimationFrame(updateReaction);
@@ -168,5 +169,28 @@ micBtn.addEventListener("click", startMic);
 stopBtn.addEventListener("click", stopMic);
 
 function drawTinyHeart(x, y) {
-    ctx.fillStyle = "#3ff758f";
+    ctx.fillStyle = "#ff758f";
+    ctx.fillRect(x + 10, y, 10, 10);
+    ctx.fillRect(x + 30, y, 10, 10);
+    ctx.fillRect(x, y + 10, 50, 10);
+    ctx.fillRect(x + 10, y + 20, 30, 10);
+    ctx.fillRect(x + 20, y + 30, 10, 10);
+}
+
+function drawLoudBurst() {
+    const color = ["#ff758f", "#ffd166", "#72efdd", "#bdb2ff"];
+    const offsets = [
+        [15, 15],
+        [135, 15],
+        [10, 80],
+        [140, 80],
+        [25, 135], 
+        [125, 135],
+        [75, 10],
+    ];
+
+    for(let i = 0; i < offsets.length; i++) {
+        ctx.fillStyle = color[i % color.length];
+        ctx.fillRect(offsets[i][0], offsets[i][1], 10, 10);
+    }
 }
